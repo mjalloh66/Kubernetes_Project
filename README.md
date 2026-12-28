@@ -9,7 +9,7 @@ A two-tier WordPress deployment on Kubernetes, with persistent storage provided 
 ```
 User ──► wordpress-svc (LoadBalancer :80) ──► WordPress ──► mysql-svc (:3306) ──► MySQL 5.7
                                                  │                                  │
-                                         wordpress-efs-pvc (RWX)             mysql-pvc (RWO)
+                                         wordpress-pvc (RWX)             mysql-pvc (RWO)
                                                  └──────────── Longhorn ────────────┘
 ```
 
@@ -21,7 +21,6 @@ User ──► wordpress-svc (LoadBalancer :80) ──► WordPress ──► my
 | `wordpress-sc.yaml`, `wordpress-pv.yaml`, `wordpress-pvc.yaml` | Statically provisioned WordPress storage |
 | `wordpress-app.yaml`, `loadbalancer.yaml` | WordPress Deployment and Service |
 
-> The `efs` in some resource names is only a label. Storage is Longhorn, not AWS EFS.
 
 ## Prerequisites
 
