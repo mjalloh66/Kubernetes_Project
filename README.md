@@ -16,7 +16,7 @@ User ──► wordpress-svc (LoadBalancer :80) ──► WordPress ──► my
 | File | Purpose |
 |---|---|
 | `secret.yaml.example` | Template for the database password |
-| `storageclass.yaml`, `pvc.yaml` | Dynamically provisioned MySQL storage |
+| `mysql-sc.yaml`, `mysql-pvc.yaml` | Dynamically provisioned MySQL storage |
 | `mysql-deploy.yaml`, `mysql-svc.yaml` | MySQL Deployment and Service |
 | `wordpress-sc.yaml`, `wordpress-pv.yaml`, `wordpress-pvc.yaml` | Statically provisioned WordPress storage |
 | `wordpress-app.yaml`, `loadbalancer.yaml` | WordPress Deployment and Service |
@@ -33,8 +33,8 @@ User ──► wordpress-svc (LoadBalancer :80) ──► WordPress ──► my
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
-cd <repository-folder>
+git clone https://github.com/mjalloh66/Kubernetes_Project.git
+cd Kubernetes_Project
 ```
 
 ### 2. Generate your own password
@@ -75,7 +75,7 @@ In the Longhorn UI, go to **Volume → Create Volume**:
 kubectl apply -f secret.yaml
 
 # Database
-kubectl apply -f storageclass.yaml -f pvc.yaml
+kubectl apply -f mysql-sc.yaml -f mysql-pvc.yaml
 kubectl apply -f mysql-deploy.yaml -f mysql-svc.yaml
 kubectl rollout status deployment/mysql-app
 
