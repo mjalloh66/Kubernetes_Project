@@ -17,7 +17,7 @@ User ──► wordpress-svc (LoadBalancer :80) ──► WordPress ──► my
 |---|---|
 | `secret.yaml.example` | Template for the database password |
 | `mysql-sc.yaml`, `mysql-pvc.yaml` | Dynamically provisioned MySQL storage |
-| `mysql-deploy.yaml`, `mysql-svc.yaml` | MySQL Deployment and Service |
+| `mysql-app.yaml`, `mysql-svc.yaml` | MySQL Deployment and Service |
 | `wordpress-sc.yaml`, `wordpress-pv.yaml`, `wordpress-pvc.yaml` | Statically provisioned WordPress storage |
 | `wordpress-app.yaml`, `loadbalancer.yaml` | WordPress Deployment and Service |
 
@@ -76,7 +76,7 @@ kubectl apply -f secret.yaml
 
 # Database
 kubectl apply -f mysql-sc.yaml -f mysql-pvc.yaml
-kubectl apply -f mysql-deploy.yaml -f mysql-svc.yaml
+kubectl apply -f mysql-app.yaml -f mysql-svc.yaml
 kubectl rollout status deployment/mysql-app
 
 # WordPress
