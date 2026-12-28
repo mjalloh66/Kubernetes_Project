@@ -24,6 +24,8 @@ spec:
                 secretKeyRef:
                   key: password
                   name: mysql-pass
+            - name: MYSQL_DATABASE
+              value: wordpress  
           ports:
             - containerPort: 3306
           volumeMounts:
